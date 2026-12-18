@@ -8,44 +8,62 @@
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <header  class="site-header">
-        <h1>PC STORE</h1>
-        <nav>
-           <a href="index.html"> الرئيسية</a>
-           <a href="categories.html"> الاقسام</a>
-           <a href="favorites.html">المفضلة</a>
-           <a href="account.html">حسابي</a>
-        </nav>
-        <input type="search" placeholder="ابحث عن المنتج..">
-        <a href="cart.html">السلة</a>
-    </header>
-    <main>
-        <section class="hero">
-            <h1>اهلا وسهلا بكم في متجرنا لقطع ال pc</h1>
-            <p>كل ما تحتاجه لبناء وتجهيز جهازك في مكان واحد</p>
-            <button class="main-button">تسوق الأن</button>
-        </section>
-        <section categories>
-            <h2>الاقسام الرئيسية</h2>
-            <div class="categories-list ">
-                <button class="category-btn">الكل</button>
-                <button class="category-btn">تجميعات pc</button>
-                <button class="category-btn">لابتوبات</button>
-                <button class="category-btn">الشاشات</button>
-                <button class="category-btn">اكسسوارات</button>
-            </div>
-        </section>
-        <section class="products-section">
-            <h2 >كل المنتجات</h2>
-            <article>
-                <img src="images/CORE I5 12400F RTX 5050.jpg" alt="i5 12400 RTX 5050">
-                <h3> i5 12400 RTX 5050</h3>
-                <p>₪2899</p>
-                <button>♥  المفضلة</button>
-                <button>اضف الي السلة</button>
-            </article>
-        </section>
-    </main>
-    
 </body>
-</html>
+<div class="app">
+    <header class="topbar">
+        <div logo onclick="shsowPage('home')">
+        PC<small>STORE</small></div>
+        <nav class="button-nav">
+            <button data-page="home"class="active">
+                <span>الرئيسية</span>
+            </button>
+            <button data-page="categories"><span>الأقسام</span> </button>
+            <button data-page="favorites"><span>المفضلة</span></button>
+            <button data-page="account"><span>الحساب</span></button>
+        </nav>
+        <input id="search" type="search" placeholder="ابحث عن المنتج......">
+        <button class="icon-btn" onclick="shsowPage('cart')" >
+        <span id="cart-countat">0</span></button>
+    </header>
+    <main id="page-home" class=page active>
+        <section class="hero">
+            <h1>اهلا وسهلا بك في <br><span> متجرنا </span>  PCللقطع ال </h1>
+            <p> كل ما تحتاجه لبناء وتجهيز جهازك في مكان واحد</p>
+           <button class="btn" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">تسوق الآن</button>
+        </section>
+        <h2>الأقسام الرئيسية</h2>
+        <div id="chips"class="chips"></div>
+        <h2 id="products-title"> كل المنتجات </h2>
+        <div id="products" class="grid"></div>
+    </main>
+
+    <main id="page-categories" class="page">
+    <h2>الأقسام</h2>
+    <div id="category-tiles" class="tiles"></div>
+    </main>
+    <main id="page-favorites" class="page">
+        <h2>المفضلة</h2>
+        <div id="favorites"class="grid"></div>
+    </main>
+    <main id="page-cart"class="page"></main>
+    <h2>السلة</h2>
+    <div id="cart-items"class="cart-total" ></div>
+    <main id="page-accout" calss="page">
+        <div class="profile">
+            <div class="avatar">👤</div>
+      <p>name@gmail.com</p>
+      <button class="btn-outline">تعديل الملف الشخصي</button>
+    </div>
+    <ul class="menu">
+      <li>طلباتي</li>
+      <li>الموقع</li>
+      <li>طريقة الدفع</li>
+      <li>الاعدادات</li>
+      <li>تواصل معنا</li>
+      <li class="logout">تسجيل الخروج</li>
+    </ul>
+    </main>
+</div>
+
+<script src="script.js" ></script>
+</body>
