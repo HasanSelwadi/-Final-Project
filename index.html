@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang= "ar" dir="rtl">
+<html lang= "ar"dir="rtl">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,13 +8,13 @@
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-</body>
 <div class="app">
     <header class="topbar">
-        <div logo onclick="shsowPage('home')">
-        PC<small>STORE</small></div>
+        <div class="logo" onclick="showPage('home')">
+            PC<small>STORE</small>
+        </div>
         <nav class="button-nav">
-            <button data-page="home"class="active">
+            <button data-page="home" class="active">
                 <span>الرئيسية</span>
             </button>
             <button data-page="categories"><span>الأقسام</span> </button>
@@ -22,17 +22,17 @@
             <button data-page="account"><span>الحساب</span></button>
         </nav>
         <input id="search" type="search" placeholder="ابحث عن المنتج......">
-        <button class="icon-btn" onclick="shsowPage('cart')" >
-        <span id="cart-countat">0</span></button>
+        <button class="icon-btn" onclick="showPage('cart')" >
+        <span id="cart-count">0</span></button>
     </header>
-    <main id="page-home" class=page active>
+    <main id="page-home" class="page active">
         <section class="hero">
-            <h1>اهلا وسهلا بك في <br><span> متجرنا </span>  PCللقطع ال </h1>
+            <h1>اهلا وسهلا بك في <br><span> متجرنا </span>لقطلع PC</h1>
             <p> كل ما تحتاجه لبناء وتجهيز جهازك في مكان واحد</p>
            <button class="btn" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">تسوق الآن</button>
         </section>
         <h2>الأقسام الرئيسية</h2>
-        <div id="chips"class="chips"></div>
+        <div id="chips" class="chips"></div>
         <h2 id="products-title"> كل المنتجات </h2>
         <div id="products" class="grid"></div>
     </main>
@@ -45,10 +45,11 @@
         <h2>المفضلة</h2>
         <div id="favorites"class="grid"></div>
     </main>
-    <main id="page-cart"class="page"></main>
+    <main id="page-cart"class="page">
     <h2>السلة</h2>
     <div id="cart-items"class="cart-total" ></div>
-    <main id="page-accout" calss="page">
+    </main>
+    <main id="page-account" class="page">
         <div class="profile">
             <div class="avatar">👤</div>
       <p>name@gmail.com</p>
@@ -67,3 +68,4 @@
 
 <script src="script.js" ></script>
 </body>
+</html>
