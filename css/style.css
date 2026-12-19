@@ -155,3 +155,137 @@ h2{
     background: var(--purple);
     color: var(--text);
 }  
+.prodict{
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 10px;
+    border-radius: 14px;
+    background: var(--card);
+}
+.product img{
+    width: 100%;
+   border-radius: 10px;
+   aspect-ratio: 1;
+   object-fit: cover;
+}
+.product h3{
+    font-size: 14px;
+    min-height: 36px;
+}
+.product .price{
+    font-weight: bold;
+    color: var(--purple-light);
+}
+.product .add{
+    padding:9px;
+    border-radius: 10px;
+    background: var(--purple);
+    color: var(--text);
+}
+.fav{
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    width: 32px;
+    height: 32px;
+    padding: 8px;
+    border-radius: 50%;
+    background: var(--text);
+    font-size: 16px;
+}
+.fav.on{
+   color:#f43f5e;
+
+}
+.empty{
+    grid-column: 1/-1;
+    text-align: center;
+    padding: 3px 0;
+    color: var(--gray);
+    
+}
+.tiles{
+    display: grid;
+    grid-template-columns:1fr 1fr;
+    gap: 12px;
+}
+.title{
+    padding: 30px 0;
+    border-radius: 14px;
+    background: var(--card);
+    color: var(--text);
+    font-size: 16px;
+
+}
+.tile span{
+    display: block;
+    margin-bottom:8px;
+    font-size: 30px;
+
+}
+.cart-row{
+    display: flex;
+    align-items: center;
+    margin-bottom: 8px; 
+    gap: 10px;
+    padding: 8px;
+    border-radius: 12px;
+    background: var(--card);
+}
+.cart-row img{
+    width: 60px;
+    height: 60px;
+    border-radius: 10px;
+    object-fit: cover;
+}
+.cart-row div{
+    flex: 1;
+    font-size: 14px;
+
+}
+cart-total{
+    margin: 14px 0;
+    font-size: 16px;
+    font-weight: bold;
+}
+.profile{
+ padding: 20px;
+    border-radius: 14px;
+    background: var(--card);
+    text-align: center;
+}
+.avartar{
+    display: inline-block;
+    width: 80px;
+    height: 80px;
+    margin:0 auto 10px;
+    border-radius: 16px;
+    background: #3b2a6b;
+    font-size: 40px;
+    line-height: 80px;
+}
+.profile p{
+    margin-bottom: 12px;
+}
+.menu{
+   list-style: none;
+   margin-top: 14px;
+}
+.menu li{
+    margin-bottom: 8px;
+    padding: 14px;
+    border-radius: 10px;
+    background: var(--card);
+}
+.menu.lagout{
+    background: var(--red);
+    text-align: center;
+
+}
+@media(min-width: 900px){
+  .app{
+    padding-bottom:40px;
+    
+    }
