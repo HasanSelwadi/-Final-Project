@@ -8,6 +8,7 @@
     --text:#ffffff;
     --gray:#9ca3af;
     --red:#9f1239;
+    --header-lists:#11111c;
   
   
 }
@@ -61,7 +62,7 @@ h2{
 .logo{
     font-size: 20px;
     font-weight:bold;
-    color:var(pu) ;
+    color:var(--purple); ;
 }
 .logo small{
     font-size: 10px;
@@ -86,7 +87,7 @@ h2{
     border-radius:10px;
     background:var(--purple) ;
 }
- .botton-nav{
+ .bottom-nav{
     position: fixed;
     bottom: 0;
     left: 0;
@@ -95,7 +96,7 @@ h2{
     background:#11111c;
     border-top: 1px solid var(--border);
  }
- botton-nav button{
+ .bottom-nav button{
     flex: 1;
     display: flex;
     flex-direction: column;
@@ -104,10 +105,10 @@ h2{
     color: var(--gray);
     font-size: 18px;    
  }
- bottom-nav span{
+ .bottom-nav span{
     font-size: 11px;
  }
- bottom-nav button.active{
+ .bottom-nav button.active{
     color: var(--purple-light);
  }
  .hero{
@@ -155,7 +156,7 @@ h2{
     background: var(--purple);
     color: var(--text);
 }  
-.prodict{
+.product{
     position: relative;
     display: flex;
     flex-direction: column;
@@ -211,7 +212,7 @@ h2{
     grid-template-columns:1fr 1fr;
     gap: 12px;
 }
-.title{
+.tile{
     padding: 30px 0;
     border-radius: 14px;
     background: var(--card);
@@ -245,7 +246,7 @@ h2{
     font-size: 14px;
 
 }
-cart-total{
+#cart-total{
     margin: 14px 0;
     font-size: 16px;
     font-weight: bold;
@@ -256,7 +257,7 @@ cart-total{
     background: var(--card);
     text-align: center;
 }
-.avartar{
+.avatar{
     display: inline-block;
     width: 80px;
     height: 80px;
@@ -279,13 +280,70 @@ cart-total{
     border-radius: 10px;
     background: var(--card);
 }
-.menu.lagout{
+.menu .logout{
     background: var(--red);
     text-align: center;
 
 }
-@media(min-width: 900px){
+@media (min-width: 900px) {
   .app{
     padding-bottom:40px;
     
     }
+    .bottom-nav{
+       position:sticky;
+        background:none;
+        border:none;
+    }
+    .bottom-nav button {
+        flex-direction:row;
+        gap: 8px;
+        padding:8px 14px;
+        border-radius:10px;
+        font-size: 16px;
+    }
+    .bottom-nav span{
+        font-size: 15px;
+    }
+
+    .bottom-nav button:hover{
+        background: var(--card);
+    }
+
+    #search{
+        max-width: 400px;
+    }
+
+    .hero{
+        padding: 70px 40px;
+    }
+
+    .hero h1{
+        font-size: 40px;
+    }
+
+    .hero p{
+        font-size: 18px;
+    }
+
+
+    .grid{
+        grid-template-columns: repeat(4,1fr);
+        gap: 20px;
+    }
+
+    .tiles{
+        grid-template-columns: repeat(4,1fr);
+        gap: 20px;
+    }
+
+    .tile{
+        padding: 50px 10px;
+    }
+
+    #page-cart,
+    #page-account{
+        max-width: 650px;
+        margin: 0 auto;
+    }
+}

@@ -13,7 +13,7 @@
         <div class="logo" onclick="showPage('home')">
             PC<small>STORE</small>
         </div>
-        <nav class="button-nav">
+        <nav class="bottom-nav">
             <button data-page="home" class="active">
                 <span>الرئيسية</span>
             </button>
@@ -27,7 +27,7 @@
     </header>
     <main id="page-home" class="page active">
         <section class="hero">
-            <h1>اهلا وسهلا بك في <br><span> متجرنا </span>لقطلع PC</h1>
+            <h1>اهلا وسهلا بك في <br><span> متجرنا </span>لقطع PC</h1>
             <p> كل ما تحتاجه لبناء وتجهيز جهازك في مكان واحد</p>
            <button class="btn" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">تسوق الآن</button>
         </section>
@@ -47,7 +47,9 @@
     </main>
     <main id="page-cart"class="page">
     <h2>السلة</h2>
-    <div id="cart-items"class="cart-total" ></div>
+    <div id="cart-items" ></div>
+    <div id="cart-total" class="cart-total"></div>
+    <button class="btn" id="order-btn">أطلب عبر واتساب</button>
     </main>
     <main id="page-account" class="page">
         <div class="profile">
