@@ -145,14 +145,22 @@ h2{
    color:var(--text);
 }
 .chips{
-    padding:8px 16px;
-    border-radius: 20px;
-    background: var(--gray);
-    white-space: nowrap;
-
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    padding: 10px 0;
 }
 
-.chip:active{
+.chip{
+    flex-shrink: 0;
+    padding: 9px 16px;
+    border-radius: 20px;
+    background: var(--card);
+    color: var(--text);
+    border: 1px solid var(--border);
+}
+
+.chip.active{
     background: var(--purple);
     color: var(--text);
 }  
@@ -164,12 +172,19 @@ h2{
     padding: 10px;
     border-radius: 14px;
     background: var(--card);
+    border: 1px solid transparent;
+    transition:  0.3s ;
+}
+.product:hover{
+    border-color: var(--purple-light);
+    transform: translateY(-4px);
 }
 .product img{
     width: 100%;
    border-radius: 10px;
    aspect-ratio: 1;
    object-fit: cover;
+   max-width: 100%;
 }
 .product h3{
     font-size: 14px;
@@ -285,6 +300,21 @@ h2{
     text-align: center;
 
 }
+
+.grid{
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 12px;
+}
+.bottom-nav button{
+    transition: 0.3s;
+}
+.bottom-nav button:hover{
+    color: var(--purple-light);
+}
+.product img{
+   display: block;
+}
 @media (min-width: 900px) {
   .app{
     padding-bottom:40px;
@@ -347,3 +377,46 @@ h2{
         margin: 0 auto;
     }
 }
+
+@media (max-width: 600px) {
+   .topbar{
+    flex-wrap: wrap;
+   }
+   .logo{
+    font-size: 18px;
+   }
+   #search{
+    order: 3;
+    flex-basis: 100%;
+   }
+
+   .hero{
+    padding: 25px 12px;
+}
+.hero h1{
+    font-size: 21px;
+}
+.grid{
+    grid-template-columns: repeat(2, minmax(0,1fr));
+}
+.product{
+    min-width: 0;
+}
+}
+.btn,
+.product .add,
+.icon-btn {
+    transition: 0.3s;
+}
+
+.btn:hover,
+.product .add:hover {
+    background: var(--purple-light);
+    transform: translateY(-2px);
+}
+button:focus-visible,
+input:focus-visible{
+    outline: 2px solid var(--details);
+    outline-offset: 3px;
+}
+
