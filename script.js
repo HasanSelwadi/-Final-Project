@@ -54,8 +54,28 @@ for (let i = 0; i < categories.length; i++) {
     button.innerText = categories[i];
     button.addEventListener("click", function () {
         filterCategory(values[i]);
+        let allButton = document.querySelector(".chip");
+        for (let j=0; j < allButton.length; j++) {
+            allButton[j].classList.remove("active");
+        }
+        button.classList.add("active");
     });
     chips.appendChild(button);
 }
 
+chips.children[0].classList.add("active");
+
 showProducts(products);
+
+let searchInput = document.querySelector("#search");
+searchInput.addEventListener("input", function() {
+    let searchText = searchInput.value.toLowerCase();
+    let filterdProducts = [];
+    for (let i = 0; i < products.length; i++) {
+        if (products[i].name.toLocaleLowerCase().includes(searchText)) {
+            filterdProducts.push(products[i]);
+        }
+    }
+    showProducts(filterdProducts);
+});
+
