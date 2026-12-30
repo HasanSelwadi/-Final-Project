@@ -7,6 +7,10 @@ function showPage(name) {
     }
     document.querySelector("#page-" + name).classList.add("active");
 
+    if (name === "cart") {
+        showCart();
+    }
+
     for (let i = 0; i < navButtons.length; i++) {
         navButtons[i].classList.toggle("active", navButtons[i].dataset.page === name);
     }
