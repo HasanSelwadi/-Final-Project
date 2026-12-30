@@ -1,32 +1,61 @@
 let shop = document.querySelector("#products");
 
-function showProducts() {
-  shop.innerHTML = "";
-  for (let i = 0; i < products.length; i++) {
-    let product = products[i];
-    let card = document.createElement("div");
-    card.setAttribute("class", "product");
+function showProducts(list) {
+    shop.innerHTML = "";
+    for (let i = 0; i < list.length; i++) {
+        let product = list[i];
+        let card = document.createElement("div");
+        card.setAttribute("class", "product");
 
-    let image = document.createElement("img");
-    image.setAttribute("src", product.image);
-    image.setAttribute("alt", product.name);
-    let title = document.createElement("h3");
-    title.innerText = product.name;
+        let image = document.createElement("img");
+        image.setAttribute("src", product.image);
+        image.setAttribute("alt", product.name);
 
-    let price = document.createElement("p");
-  price.setAttribute("class", "price");
-    price.innerText = product.price + "₪";
+        let title = document.createElement("h3");
+        title.innerText = product.name;
 
-    let button = document.createElement("button");
-    button.setAttribute("class", "add");
-    button.innerText = "أضف إلى السلة";
+        let price = document.createElement("p");
+        price.setAttribute("class", "price");
+        price.innerText = product.price + "₪";
 
-    card.appendChild(image);
-    card.appendChild(title);
-    card.appendChild(price);
-    card.appendChild(button);
-    shop.appendChild(card);
-  }
+        let button = document.createElement("button");
+        button.setAttribute("class", "add");
+        button.innerText = "أضف إلى السلة";
+
+        card.appendChild(image);
+        card.appendChild(title);
+        card.appendChild(price);
+        card.appendChild(button);
+        shop.appendChild(card);
+    }
 }
-showProducts();
 
+function filterCategory(category) {
+    if (category === "الكل") {
+        showProducts(products);
+    } else {
+        let filteredProducts = [];
+        for (let i = 0; i < products.length; i++) {
+            if (products[i].category === category) {
+                filteredProducts.push(products[i]);
+            }
+        }
+        showProducts(filteredProducts);
+    }
+}
+
+let categories = ["الكل", "التجميعات", "اللابتوبات", "الشاشات", "الأكسسوارات"];
+let values = ["الكل", "PC Builds", "Laptops", "Monitors", "Accessories"];
+let chips = document.querySelector("#chips");
+
+for (let i = 0; i < categories.length; i++) {
+    let button = document.createElement("button");
+    button.setAttribute("class", "chip");
+    button.innerText = categories[i];
+    button.addEventListener("click", function () {
+        filterCategory(values[i]);
+    });
+    chips.appendChild(button);
+}
+
+showProducts(products);
