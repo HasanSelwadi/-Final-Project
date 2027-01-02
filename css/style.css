@@ -447,3 +447,23 @@ input:focus-visible{
     color: var(--gray);
     margin-bottom: 5px;
 }
+
+.cart-row button {
+    padding: 6px 12px;
+    border-radius: 8px;
+    background: var(--purple);
+    color: var(--text);
+    font-size: 14px;
+}
+
+.cart-row button:first-of-type {
+   background: green;
+}
+.cart-row button:nth-of-type(2) {
+    background: var(--purple);
+}
+
+
+.cart-row button:last-of-type {
+    background: var(--red);
+}
